@@ -57,7 +57,7 @@ export interface Notification {
 }
 
 export interface EditorStore extends EditorState {
-  setSelectedModel: (model: Model) => void;
+  setSelectedModel: (model: Model | null) => void;
   updateParameter: (modelId: string, paramId: string, value: any) => void;
   addParameter: (modelId: string, parameter: Omit<Parameter, 'id'>) => void;
   deleteParameter: (modelId: string, paramId: string) => void;
