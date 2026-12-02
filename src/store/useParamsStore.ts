@@ -50,7 +50,7 @@ const useParamsStore = create<EditorStore>((set, get) => ({
   theme: 'light',
   notifications: [],
 
-  setSelectedModel: (model: Model) => {
+  setSelectedModel: (model: Model | null) => {
     set({ selectedModel: model })
   },
 
