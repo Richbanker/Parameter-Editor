@@ -1,6 +1,5 @@
 import * as React from 'react'
 import useParamsStore from '../store/useParamsStore'
-import { Model } from '../types/models'
 
 const ModelSelector: React.FC = () => {
   const { models, selectedModel, setSelectedModel } = useParamsStore()
