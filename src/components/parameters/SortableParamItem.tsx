@@ -45,6 +45,9 @@ export const SortableParamItem: React.FC<SortableParamItemProps> = ({
       className="param-item"
       {...attributes}
       {...listeners}
+      onKeyDown={(event) => {
+        if (event.target === event.currentTarget) listeners?.onKeyDown?.(event);
+      }}
     >
       <div className="param-item-content flex-grow mr-4">
         <div className="param-item-header flex items-center mb-2">
