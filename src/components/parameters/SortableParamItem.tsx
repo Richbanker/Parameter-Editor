@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Parameter } from '../../types/models';
+import { formatParameterValue, validateParameter } from '../../utils/validators';
 
 interface SortableParamItemProps {
   param: Parameter;
@@ -68,10 +69,8 @@ export const SortableParamItem: React.FC<SortableParamItemProps> = ({
                 let newValue: any = e.target.value;
                 
                 if (param.type === 'number') {
-                  newValue = Number(e.target.value);
-                  if (isNaN(newValue)) {
-                    newValue = 0;
-                  }
+                  if (!validateParameter(param, e.target.value)) return;
+                  newValue = formatParameterValue(param, e.target.value);
                 } else if (param.type === 'boolean') {
                    newValue = e.target.checked;
                 } else if (param.type === 'enum') {
