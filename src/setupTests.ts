@@ -1,10 +1,9 @@
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
 
 // Мок для IndexedDB
 const indexedDB = {
-  open: vi.fn(),
-  deleteDatabase: vi.fn(),
+  open: jest.fn(),
+  deleteDatabase: jest.fn(),
 };
 
 Object.defineProperty(window, 'indexedDB', {

@@ -13,8 +13,7 @@ export const useUndoRedo = ({
   history,
   currentIndex,
   onUndo,
-  onRedo,
-  maxHistoryLength = 50
+  onRedo
 }: UseUndoRedoProps) => {
   const canUndo = currentIndex > 0;
   const canRedo = currentIndex < history.length - 1;

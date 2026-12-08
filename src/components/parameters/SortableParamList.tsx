@@ -1,7 +1,10 @@
 import * as React from 'react';
 import {
   DndContext,
+  type CollisionDetection,
+  type DragEndEvent,
   closestCenter,
+  pointerWithin,
   KeyboardSensor,
   PointerSensor,
   useSensor,
@@ -15,6 +18,9 @@ import {
 } from '@dnd-kit/sortable';
 import { Parameter } from '../../types/models';
 import { SortableParamItem } from './SortableParamItem';
+
+const detectCollision: CollisionDetection = (args) =>
+  args.pointerCoordinates ? pointerWithin(args) : closestCenter(args);
 
 interface SortableParamListProps {
   parameters: Parameter[];
@@ -30,19 +36,20 @@ export const SortableParamList: React.FC<SortableParamListProps> = ({
   onDelete,
 }) => {
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
   );
 
-  const handleDragEnd = (event: any) => {
+  const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
 
-    if (active.id !== over.id) {
+    if (over && active.id !== over.id) {
       const oldIndex = parameters.findIndex((p) => p.id === active.id);
       const newIndex = parameters.findIndex((p) => p.id === over.id);
 
+      if (oldIndex < 0 || newIndex < 0) return;
       onReorder(arrayMove(parameters, oldIndex, newIndex));
     }
   };
@@ -50,7 +57,7 @@ export const SortableParamList: React.FC<SortableParamListProps> = ({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCenter}
+      collisionDetection={detectCollision}
       onDragEnd={handleDragEnd}
     >
       <SortableContext

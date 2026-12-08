@@ -7,7 +7,9 @@ import { Notifications } from './components/ui/Notifications';
 import { HistoryPanel } from './components/history/HistoryPanel';
 
 const App: React.FC = () => {
-  const { models, selectedModel, setSelectedModel, updateParameter, deleteParameter, notifications, removeNotification, history, currentHistoryIndex, undo, redo, reorderParameters } = useParamsStore();
+  const { models, selectedModel: selectedSnapshot, setSelectedModel, updateParameter, deleteParameter, notifications, removeNotification, history, currentHistoryIndex, undo, redo, reorderParameters } = useParamsStore();
+
+  const selectedModel = models.find(model => model.id === selectedSnapshot?.id) ?? null;
 
   return (
     <div className="min-h-screen text-gray-900 flex flex-col items-center py-8">
@@ -26,7 +28,7 @@ const App: React.FC = () => {
                 value={selectedModel?.id || ''}
                 onChange={(e) => {
                   const model = models.find(m => m.id === e.target.value);
-                  if (model) setSelectedModel(model);
+                  setSelectedModel(model ?? null);
                 }}
                 className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm"
               >
