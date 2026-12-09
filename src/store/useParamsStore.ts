@@ -158,7 +158,8 @@ const useParamsStore = create<EditorStore>((set, get) => ({
       };
 
       const historyEntry = createHistoryEntry(modelId, 'delete', {
-        before: paramToDelete
+        before: paramToDelete,
+        index: targetModel.parameters.findIndex(p => p.id === paramId)
       }, `Deleted parameter ${paramToDelete.name}`);
 
       const newModels = state.models.map(model =>
@@ -211,7 +212,12 @@ const useParamsStore = create<EditorStore>((set, get) => ({
           if (historyEntry.changes) {
             const changes = historyEntry.changes;
             if (changes.before) {
-              updatedModel.parameters = [...updatedModel.parameters, changes.before];
+              const restored = [...updatedModel.parameters];
+              const index = Number.isInteger(changes.index) && changes.index >= 0
+                ? Math.min(changes.index, restored.length)
+                : restored.length;
+              restored.splice(index, 0, changes.before);
+              updatedModel.parameters = restored;
               updatedModel.updatedAt = Date.now();
             }
           }
