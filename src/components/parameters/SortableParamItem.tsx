@@ -19,6 +19,7 @@ export const SortableParamItem: React.FC<SortableParamItemProps> = ({
     attributes,
     listeners,
     setNodeRef,
+    setActivatorNodeRef,
     transform,
     transition,
     isDragging,
@@ -28,7 +29,6 @@ export const SortableParamItem: React.FC<SortableParamItemProps> = ({
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.8 : 1,
-    cursor: isDragging ? 'grabbing' : 'grab',
     backgroundColor: '#fff',
     padding: '1rem',
     borderRadius: '0.25rem',
@@ -44,12 +44,18 @@ export const SortableParamItem: React.FC<SortableParamItemProps> = ({
       ref={setNodeRef}
       style={style}
       className="param-item"
-      {...attributes}
-      {...listeners}
-      onKeyDown={(event) => {
-        if (event.target === event.currentTarget) listeners?.onKeyDown?.(event);
-      }}
     >
+      <button
+        type="button"
+        ref={setActivatorNodeRef}
+        {...attributes}
+        {...listeners}
+        aria-label={`Переместить ${param.name}`}
+        className="mr-3 shrink-0 rounded px-2 py-1 text-gray-600 focus-visible:outline focus-visible:outline-2"
+        style={{ cursor: isDragging ? 'grabbing' : 'grab', touchAction: 'none' }}
+      >
+        <span aria-hidden="true">⋮⋮</span>
+      </button>
       <div className="param-item-content flex-grow mr-4">
         <div className="param-item-header flex items-center mb-2">
           <h3 className="text-lg font-semibold mr-2">{param.name}</h3>
