@@ -5,6 +5,7 @@ import { HistoryEntry } from '../../types/models';
 interface HistoryPanelProps {
   history: HistoryEntry[];
   currentIndex: number;
+  modelNames?: Record<string, string>;
   onUndo: () => void;
   onRedo: () => void;
   onSelectVersion: (index: number) => void;
@@ -13,6 +14,7 @@ interface HistoryPanelProps {
 export const HistoryPanel: React.FC<HistoryPanelProps> = ({
   history,
   currentIndex,
+  modelNames,
   onUndo,
   onRedo,
 }) => {
@@ -20,13 +22,15 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
     <div className="history-panel space-y-4">
       <div className="history-controls flex space-x-2">
         <button
+          type="button"
           onClick={onUndo}
-          disabled={currentIndex <= 0}
+          disabled={currentIndex < 0}
           className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded inline-flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Undo
         </button>
         <button
+          type="button"
           onClick={onRedo}
           disabled={currentIndex >= history.length - 1}
           className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded inline-flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
@@ -42,7 +46,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
             aria-current={index === currentIndex ? "true" : undefined}
           >
             <div className="history-item-header flex justify-between text-sm text-gray-600 mb-1">
-              <span className="history-item-type font-semibold">{entry.type}</span>
+              <span className="history-item-type font-semibold">{modelNames?.[entry.modelId] ?? entry.modelId}: {entry.type}</span>
               <span className="history-item-time">
                 {format(entry.timestamp, 'HH:mm:ss')}
               </span>
