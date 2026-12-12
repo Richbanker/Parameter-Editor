@@ -67,10 +67,11 @@ const App: React.FC = () => {
           {/* Правая панель: История изменений */}
           {selectedModel && (
             <div className="lg:w-1/3 mt-8 lg:mt-0 p-6 border rounded-lg bg-white shadow-lg">
-              <h2 className="text-2xl font-bold mb-4">History</h2>
+              <h2 className="text-2xl font-bold mb-4">История всех моделей</h2>
               <HistoryPanel
-                history={history.filter(entry => entry.modelId === selectedModel.id)}
-                currentIndex={history.filter(entry => entry.modelId === selectedModel.id).length - history.slice(currentHistoryIndex + 1).filter(entry => entry.modelId === selectedModel.id).length -1}
+                history={history}
+                modelNames={Object.fromEntries(models.map(model => [model.id, model.name]))}
+                currentIndex={currentHistoryIndex}
                 onUndo={undo}
                 onRedo={redo}
                 onSelectVersion={(index) => console.log('Select version:', index)} // TODO: Implement version selection
