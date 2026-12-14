@@ -12,16 +12,16 @@ const App: React.FC = () => {
   const selectedModel = models.find(model => model.id === selectedSnapshot?.id) ?? null;
 
   return (
-    <div className="min-h-screen text-gray-900 flex flex-col items-center py-8">
+    <div className="parameter-workstation min-h-screen text-gray-900 flex flex-col items-center py-8">
       <header className="w-full max-w-4xl mx-auto px-4 mb-4 pb-4 border-b border-gray-300">
         <h1 className="text-3xl font-bold text-center">Parameter Editor</h1>
       </header>
 
       <main className="w-full max-w-4xl mx-auto px-4">
-        <div className="flex flex-col lg:flex-row lg:space-x-8">
+        <div className="workstation-grid">
           {/* Левая панель: Выбор модели и параметры */}
-          <div className="lg:w-2/3">
-            <div className="mb-6">
+          <div className="workstation-body">
+            <div className="workstation-panel workstation-selector">
               <label htmlFor="model" className="block text-lg font-medium text-gray-700 mb-2">Выберите модель:</label>
               <select
                 id="model"
@@ -42,7 +42,7 @@ const App: React.FC = () => {
             </div>
 
             {selectedModel ? (
-              <div className="p-6 border rounded-lg bg-white shadow-lg">
+              <div className="workstation-panel">
                 <h2 className="text-2xl font-bold mb-4">Редактирование параметров модели: {selectedModel.name}</h2>
                 <SortableParamList
                   parameters={selectedModel.parameters}
@@ -66,7 +66,7 @@ const App: React.FC = () => {
 
           {/* Правая панель: История изменений */}
           {selectedModel && (
-            <div className="lg:w-1/3 mt-8 lg:mt-0 p-6 border rounded-lg bg-white shadow-lg">
+            <div className="workstation-panel workstation-history">
               <h2 className="text-2xl font-bold mb-4">History</h2>
               <HistoryPanel
                 history={history.filter(entry => entry.modelId === selectedModel.id)}
