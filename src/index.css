@@ -61,4 +61,83 @@ body {
   font-size: 0.875rem;
   margin-top: 0.25rem;
   display: block;
-} 
+}
+
+/* Portfolio workspace: keep all editor controls scoped to the mounted app. */
+.parameter-workstation {
+  --work-surface: #fff;
+  --work-paper: #edf1ed;
+  --work-ink: #1d2925;
+  --work-muted: #40574e;
+  --work-accent: #1d604c;
+  --work-line: #b6c4bd;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: clamp(18px, 5vw, 56px) max(16px, calc((100% - 1140px) / 2));
+  color: var(--work-ink);
+  background: var(--work-paper);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.parameter-workstation *, .parameter-workstation *::before { box-sizing: border-box; }
+.parameter-workstation > header {
+  max-width: none;
+  width: 100%;
+  margin: 0 0 15px;
+  padding: clamp(19px, 4vw, 37px);
+  border: 0;
+  border-left: 7px solid #79b99d;
+  background: #20352e;
+  color: #f0fff7;
+}
+.parameter-workstation > header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-align: left;
+}
+.parameter-workstation > main { padding: 0; max-width: none; width: 100%; }
+/* The two-column desktop grid keeps a flexible history rail. */
+.parameter-workstation .workstation-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .55fr); gap: 14px; align-items: start; }
+.parameter-workstation .workstation-body, .parameter-workstation .workstation-history { min-width: 0; }
+.parameter-workstation .workstation-panel {
+  border: 1px solid var(--work-line);
+  border-radius: 12px;
+  color: var(--work-ink);
+  background: var(--work-surface);
+  padding: clamp(13px, 2.4vw, 22px);
+}
+.parameter-workstation .workstation-selector { margin-bottom: 12px; }
+.parameter-workstation > main h2 { margin: 0 0 14px; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.2; overflow-wrap: anywhere; }
+.parameter-workstation > main p { overflow-wrap: anywhere; }
+.parameter-workstation label { display: block; margin-bottom: 6px; font-weight: 650; color: var(--work-muted); }
+.parameter-workstation select,
+.parameter-workstation input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  color: var(--work-ink);
+  border: 1px solid #7d978a;
+  border-radius: 6px;
+  background: #f6faf8;
+  font: inherit;
+  padding-inline: 9px;
+}
+.parameter-workstation input[type="checkbox"] { accent-color: var(--work-accent); width: 19px; height: 19px; }
+.parameter-workstation input[type="color"] { max-width: 86px; }
+.parameter-workstation :focus-visible { outline: 3px solid #23705a; outline-offset: 3px; }
+.parameter-workstation .param-item { gap: 9px; margin-block: 0 9px; }
+.parameter-workstation .param-item-content { min-width: 0; flex: 1; }
+.parameter-workstation .param-item-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.parameter-workstation .param-item-header h3 { margin: 0; overflow-wrap: anywhere; }
+.parameter-workstation .param-item-header span { color: var(--work-muted); font: .78rem ui-monospace, monospace; }
+.parameter-workstation .param-item button,
+.parameter-workstation .history-controls button { border: 1px solid var(--work-accent); border-radius: 6px; padding: 7px 10px; min-height: 40px; background: #edf7f1; color: #164c3a; font: inherit; }
+.parameter-workstation .param-item button { color: #792920; border-color: #b06961; background: #fbefec; }
+.parameter-workstation .history-controls { display: flex; gap: 6px; }
+.parameter-workstation .history-controls button { flex: 1; margin: 0; }
+.parameter-workstation .history-controls button:disabled { opacity: .58; }
+.parameter-workstation .history-item { margin-block: 8px; padding: 8px; border: 1px solid var(--work-line); border-radius: 6px; }
+.parameter-workstation .history-item[aria-current] { border-color: var(--work-accent); background: #dceddf; }
+.parameter-workstation .history-item pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 720px) { .parameter-workstation .workstation-grid { grid-template-columns: minmax(0, 1fr); } }
