@@ -6,7 +6,9 @@ const ModelSelector: React.FC = () => {
 
   const handleModelChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const model = models.find((m) => m.id === event.target.value)
-    if (model) {
+    if (event.target.value === '') {
+      setSelectedModel(null)
+    } else if (model) {
       setSelectedModel(model)
     }
   }
